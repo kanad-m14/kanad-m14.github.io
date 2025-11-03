@@ -1,14 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!-- Character encoding for proper text display -->
     <meta charset="UTF-8" />
+    <!-- Internet Explorer compatibility mode -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Responsive viewport configuration for mobile devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Page title displayed in browser tab -->
     <title>Kanad Meshram - Portfolio</title>
+    
+    <!-- External stylesheet links -->
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="mediaqueries.css" />
   </head>
+  
   <body>
+    <!-- ============================================
+         FLOATING BACKGROUND SHAPES
+         Decorative animated shapes in the background
+         ============================================ -->
     <div class="floating-shapes">
       <div class="shape shape-1"></div>
       <div class="shape shape-2"></div>
@@ -17,8 +29,15 @@
       <div class="shape shape-5"></div>
     </div>
 
+    <!-- ============================================
+         DESKTOP NAVIGATION
+         Main navigation bar for larger screens
+         ============================================ -->
     <nav id="desktop-nav">
+      <!-- Logo/Brand name -->
       <div class="logo">Kanad Meshram</div>
+      
+      <!-- Navigation links -->
       <div>
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
@@ -28,14 +47,24 @@
         </ul>
       </div>
     </nav>
+    
+    <!-- ============================================
+         MOBILE NAVIGATION (HAMBURGER MENU)
+         Collapsible menu for smaller screens
+         ============================================ -->
     <nav id="hamburger-nav">
       <div class="logo">Kanad Meshram</div>
+      
+      <!-- Hamburger menu container -->
       <div class="hamburger-menu">
+        <!-- Three-line hamburger icon -->
         <div class="hamburger-icon" onclick="toggleMenu()">
           <span></span>
           <span></span>
           <span></span>
         </div>
+        
+        <!-- Mobile menu links (hidden by default) -->
         <div class="menu-links">
           <li><a href="#about" onclick="toggleMenu()">About</a></li>
           <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
@@ -44,32 +73,59 @@
         </div>
       </div>
     </nav>
+    
+    <!-- ============================================
+         PROFILE SECTION (HERO)
+         Landing section with profile picture and intro
+         ============================================ -->
     <section id="profile">
-        <div class="section__pic-container">
-          <img src="./assets/profile_pic2 copy.jpeg" alt="Kanad Meshram profile picture" class="profile-pic" />
-        </div>
+      <!-- Profile picture container with animated border -->
+      <div class="section__pic-container">
+        <img 
+          src="./assets/profile_pic2 copy.jpeg" 
+          alt="Kanad Meshram profile picture" 
+          class="profile-pic" 
+        />
+      </div>
+      
+      <!-- Profile text content -->
       <div class="section__text">
+        <!-- Greeting text -->
         <p class="section__text__p1 fade-in">Hello, I'm</p>
+        
+        <!-- Main name/title -->
         <h1 class="title slide-in">Kanad Meshram</h1>
+        
+        <!-- Subtitle/current status -->
         <p class="section__text__p2 fade-in">3rd Year Student at VNIT Nagpur</p>
+        
+        <!-- Call-to-action buttons -->
         <div class="btn-container fade-in">
+          <!-- CV download button -->
           <button
             class="btn btn-color-2"
             onclick="window.open('./assets/resume.pdf')"
           >
             Download CV
           </button>
+          
+          <!-- Contact navigation button -->
           <button class="btn btn-color-1" onclick="location.href='./#contact'">
             Contact Info
           </button>
         </div>
+        
+        <!-- Social media icons -->
         <div id="socials-container" class="fade-in">
+          <!-- LinkedIn icon link -->
           <img
             src="./assets/linkedin.png"
             alt="My LinkedIn profile"
             class="icon"
             onclick="location.href='https://www.linkedin.com/in/kanad-meshram-021568320/'"
           />
+          
+          <!-- GitHub icon link -->
           <img
             src="./assets/github.png"
             alt="My Github profile"
@@ -79,12 +135,21 @@
         </div>
       </div>
     </section>
+    
+    <!-- ============================================
+         ABOUT SECTION
+         Personal information, education, and bio
+         ============================================ -->
     <section id="about">
+      <!-- Section header -->
       <p class="section__text__p1">Get To Know More</p>
       <h1 class="title">About Me</h1>
+      
       <div class="section-container">
         <div class="about-details-container">
+          <!-- Two-column grid for awards and education -->
           <div class="about-containers">
+            <!-- Awards/Recognition card -->
             <div class="details-container">
               <img
                 src="./assets/experience.png"
@@ -95,6 +160,8 @@
               <p>Upcoming Summer Intern at UBS 2026-27</p>
               <p>Awarded Student of the Year at Sri Chaitanya Junior College</p>
             </div>
+            
+            <!-- Education card -->
             <div class="details-container">
               <img
                 src="./assets/education.png"
@@ -106,6 +173,8 @@
               <p>Higher Secondary School at Sri Chaitanya Junior College Pune</p>
             </div>
           </div>
+          
+          <!-- Personal bio/description -->
           <div class="text-container">
             <p>
               I'm a Computer Science and Engineering student at VNIT Nagpur with a passion 
@@ -118,6 +187,8 @@
           </div>
         </div>
       </div>
+      
+      <!-- Navigation arrow to next section -->
       <img
         src="./assets/arrow.png"
         alt="Arrow icon"
@@ -125,14 +196,26 @@
         onclick="location.href='./#experience'"
       />
     </section>
+    
+    <!-- ============================================
+         EXPERIENCE SECTION
+         Skills and technical expertise
+         ============================================ -->
     <section id="experience">
+      <!-- Section header -->
       <p class="section__text__p1">Explore My</p>
       <h1 class="title">Experience and Skills</h1>
+      
       <div class="experience-details-container">
+        <!-- Two-column grid for skill categories -->
         <div class="about-containers">
+          <!-- Web Development skills card -->
           <div class="details-container">
             <h2 class="experience-sub-title">Web Development</h2>
+            
+            <!-- Skills grid -->
             <div class="article-container">
+              <!-- HTML skill -->
               <article>
                 <img
                   src="./assets/checkmark.png"
@@ -144,6 +227,8 @@
                   <p>Intermediate</p>
                 </div>
               </article>
+              
+              <!-- CSS skill -->
               <article>
                 <img
                   src="./assets/checkmark.png"
@@ -155,6 +240,8 @@
                   <p>Intermediate</p>
                 </div>
               </article>
+              
+              <!-- NodeJS skill -->
               <article>
                 <img
                   src="./assets/checkmark.png"
@@ -166,6 +253,8 @@
                   <p>Basic</p>
                 </div>
               </article>
+              
+              <!-- JavaScript skill -->
               <article>
                 <img
                   src="./assets/checkmark.png"
@@ -179,9 +268,14 @@
               </article>
             </div>
           </div>
+          
+          <!-- Programming Languages and Tools card -->
           <div class="details-container">
             <h2 class="experience-sub-title">Languages and Tools</h2>
+            
+            <!-- Skills grid -->
             <div class="article-container">
+              <!-- C & C++ skill -->
               <article>
                 <img
                   src="./assets/checkmark.png"
@@ -193,6 +287,8 @@
                   <p>Experienced</p>
                 </div>
               </article>
+              
+              <!-- Java skill -->
               <article>
                 <img
                   src="./assets/checkmark.png"
@@ -204,6 +300,8 @@
                   <p>Intermediate</p>
                 </div>
               </article>
+              
+              <!-- Python skill -->
               <article>
                 <img
                   src="./assets/checkmark.png"
@@ -215,6 +313,8 @@
                   <p>Intermediate</p>
                 </div>
               </article>
+              
+              <!-- Git skill -->
               <article>
                 <img
                   src="./assets/checkmark.png"
@@ -230,6 +330,8 @@
           </div>
         </div>
       </div>
+      
+      <!-- Navigation arrow to next section -->
       <img
         src="./assets/arrow.png"
         alt="Arrow icon"
@@ -237,12 +339,22 @@
         onclick="location.href='./#projects'"
       />
     </section>
+    
+    <!-- ============================================
+         PROJECTS SECTION
+         Portfolio of completed projects
+         ============================================ -->
     <section id="projects">
+      <!-- Section header -->
       <p class="section__text__p1">Browse My Recent</p>
       <h1 class="title">Projects</h1>
+      
       <div class="experience-details-container">
+        <!-- Project cards grid -->
         <div class="about-containers">
+          <!-- Project 1: 2D RPG Game -->
           <div class="details-container color-container">
+            <!-- Project screenshot -->
             <div class="article-container">
               <img
                 src="./assets/project_1.png"
@@ -250,8 +362,12 @@
                 class="project-img"
               />
             </div>
+            
+            <!-- Project details -->
             <h2 class="experience-sub-title project-title">2D RPG Game</h2>
             <p>A 2D RPG Game made in Java with NPCs, Monsters and Combat</p>
+            
+            <!-- Project link -->
             <div class="btn-container">
               <button
                 class="btn btn-color-2 project-btn"
@@ -261,7 +377,10 @@
               </button>
             </div>
           </div>
+          
+          <!-- Project 2: Minecraft Modding -->
           <div class="details-container color-container">
+            <!-- Project screenshot -->
             <div class="article-container">
               <img
                 src="./assets/project_2.png"
@@ -269,8 +388,12 @@
                 class="project-img"
               />
             </div>
+            
+            <!-- Project details -->
             <h2 class="experience-sub-title project-title">Minecraft Modding</h2>
             <p>Made in Fabric Minecraft 1.20.1. Includes new Mobs(Porcupine), Trees and Ores</p>
+            
+            <!-- Project link -->
             <div class="btn-container">
               <button
                 class="btn btn-color-2 project-btn"
@@ -282,6 +405,8 @@
           </div>
         </div>
       </div>
+      
+      <!-- Navigation arrow to next section -->
       <img
         src="./assets/arrow.png"
         alt="Arrow icon"
@@ -289,10 +414,19 @@
         onclick="location.href='./#contact'"
       />
     </section>
+    
+    <!-- ============================================
+         CONTACT SECTION
+         Contact information and social links
+         ============================================ -->
     <section id="contact">
+      <!-- Section header -->
       <p class="section__text__p1">Get in Touch</p>
       <h1 class="title">Contact Me</h1>
+      
+      <!-- Contact information card -->
       <div class="contact-info-upper-container">
+        <!-- Email contact -->
         <div class="contact-info-container">
           <img
             src="./assets/email.png"
@@ -301,6 +435,8 @@
           />
           <p><a href="mailto:examplemail@gmail.com">kanadmeshram77@gmail.com</a></p>
         </div>
+        
+        <!-- LinkedIn contact -->
         <div class="contact-info-container">
           <img
             src="./assets/linkedin.png"
@@ -311,7 +447,13 @@
         </div>
       </div>
     </section>
+    
+    <!-- ============================================
+         FOOTER
+         Copyright and footer navigation
+         ============================================ -->
     <footer>
+      <!-- Footer navigation links -->
       <nav>
         <div class="nav-links-container">
           <ul class="nav-links">
@@ -322,8 +464,13 @@
           </ul>
         </div>
       </nav>
+      
+      <!-- Copyright notice -->
       <p>Copyright &#169; 2025 Kanad Meshram. All Rights Reserved.</p>
     </footer>
+    
+    <!-- External JavaScript file -->
     <script src="script.js"></script>
   </body>
 </html>
+

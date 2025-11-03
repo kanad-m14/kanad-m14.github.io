@@ -1,61 +1,91 @@
+/* =============================================
+   Responsive Styles for Portfolio Website
+   Author: Kanad Meshram
+   Description: Adaptive layout for desktop, tablet, and mobile screens
+   ============================================= */
+
+/* ---------- Large screens (up to 1400px) ---------- */
 @media screen and (max-width: 1400px) {
+  /* Adjust profile height and spacing */
   #profile {
     height: 83vh;
     margin-bottom: 6rem;
   }
+
+  /* Allow about section cards to wrap on smaller desktops */
   .about-containers {
     flex-wrap: wrap;
   }
+
+  /* Ensure these sections grow naturally with content */
   #contact,
   #projects {
     height: fit-content;
   }
 }
 
+/* ---------- Medium screens (up to 1200px) ---------- */
 @media screen and (max-width: 1200px) {
+  /* Hide desktop nav and enable hamburger menu */
   #desktop-nav {
     display: none;
   }
   #hamburger-nav {
     display: flex;
   }
+
+  /* Adjust spacing in experience section */
   #experience,
   .experience-details-container {
     margin-top: 2rem;
   }
+
+  /* Stack profile section vertically */
   #profile {
     display: flex;
     flex-direction: column;
     gap: 2rem;
   }
+
+  /* Simplify layout containers */
   .section-container {
     display: block;
   }
+
+  /* Hide arrows for smoother mobile UX */
   .arrow {
     display: none;
   }
+
+  /* Make all sections auto-sized with margins */
   section,
   .section-container {
     height: fit-content;
   }
+
   section {
     margin: 0 5%;
     min-height: fit-content;
     padding-top: 4vh;
     padding-bottom: 4vh;
   }
+
+  /* Resize profile image */
   .section__pic-container {
     width: 275px;
     height: 275px;
     margin: 0 auto 2rem;
   }
+
+  /* Adjust spacing for about section */
   .about-containers {
     margin-top: 0;
   }
 }
 
+/* ---------- Small screens / Mobile devices (up to 600px) ---------- */
 @media screen and (max-width: 600px) {
-  /* Navigation fixes */
+  /* ----- Navbar adjustments ----- */
   nav {
     height: 15vh;
     padding: 0 1rem;
@@ -65,7 +95,7 @@
     font-size: 1.5rem;
   }
 
-  /* Profile Section */
+  /* ----- Profile Section ----- */
   #profile {
     min-height: fit-content;
     height: auto;
@@ -75,12 +105,14 @@
     gap: 1.5rem;
   }
 
+  /* Shrink profile image */
   .section__pic-container {
     width: 200px;
     height: 200px;
     margin: 1rem auto;
   }
 
+  /* Reduce glowing border offset */
   .section__pic-container::before,
   .section__pic-container::after {
     top: -5px;
@@ -89,6 +121,7 @@
     bottom: -5px;
   }
 
+  /* Text alignment and spacing */
   .section__text {
     width: 100%;
     padding: 0 1rem;
@@ -110,7 +143,7 @@
     margin-bottom: 1rem;
   }
 
-  /* Button container */
+  /* ----- Buttons ----- */
   .btn-container {
     flex-direction: column;
     gap: 0.8rem;
@@ -124,7 +157,7 @@
     font-size: 0.95rem;
   }
 
-  /* Social icons */
+  /* ----- Social Media Icons ----- */
   #socials-container {
     margin-top: 1rem;
     gap: 1.5rem;
@@ -134,7 +167,7 @@
     height: 2rem;
   }
 
-  /* About Section */
+  /* ----- About Section ----- */
   #about {
     padding-top: 4vh;
     padding-bottom: 4vh;
@@ -174,7 +207,7 @@
     text-align: justify;
   }
 
-  /* Experience Section */
+  /* ----- Experience Section ----- */
   #experience {
     padding-top: 4vh;
     padding-bottom: 4vh;
@@ -217,7 +250,7 @@
     margin-top: 3px;
   }
 
-  /* Projects Section */
+  /* ----- Projects Section ----- */
   #projects {
     padding-top: 4vh;
     padding-bottom: 4vh;
@@ -241,7 +274,7 @@
     font-size: 0.9rem;
   }
 
-  /* Contact Section */
+  /* ----- Contact Section ----- */
   #contact {
     min-height: fit-content;
     padding-top: 4vh;
@@ -281,7 +314,7 @@
     height: 2rem;
   }
 
-  /* Footer */
+  /* ----- Footer ----- */
   footer {
     min-height: fit-content;
     height: auto;
@@ -311,7 +344,7 @@
     line-height: 1.5;
   }
 
-  /* Hamburger menu improvements */
+  /* ----- Hamburger Menu (Mobile Navigation) ----- */
   .menu-links {
     width: 200px;
     margin-top: 15px;
@@ -322,7 +355,7 @@
     font-size: 1.2rem;
   }
 
-  /* Floating shapes - reduce on mobile */
+  /* ----- Decorative Floating Shapes ----- */
   .shape {
     opacity: 0.08;
   }
@@ -353,8 +386,9 @@
   }
 }
 
-/* Extra small devices */
+/* ---------- Extra Small Devices (up to 400px) ---------- */
 @media screen and (max-width: 400px) {
+  /* Tighter scaling for very small phones */
   .logo {
     font-size: 1.3rem;
   }

@@ -1,13 +1,25 @@
+/* ==============================================================
+   Portfolio Website - Interactive Script
+   Author: Kanad Meshram
+   Description: Handles navigation, animations, smooth scrolling,
+   and interactive effects for the portfolio website
+   ============================================================== */
+
+/* ---------- Toggle Mobile Navigation Menu ---------- */
 function toggleMenu() {
   const menu = document.querySelector(".menu-links");
   const icon = document.querySelector(".hamburger-icon");
   menu.classList.toggle("open");
   icon.classList.toggle("open");
 
+  // Allow page scroll when menu closes
   document.body.style.overflow = 'auto';
 }
 
+/* ---------- Run after DOM is fully loaded ---------- */
 document.addEventListener('DOMContentLoaded', function() {
+
+  /* ---------- Section Fade-in Animation using IntersectionObserver ---------- */
   const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
@@ -30,6 +42,7 @@ document.addEventListener('DOMContentLoaded', function() {
     observer.observe(section);
   });
 
+  /* ---------- Animate About/Experience Cards on Scroll ---------- */
   const detailsContainers = document.querySelectorAll('.details-container');
   detailsContainers.forEach((container, index) => {
     container.style.opacity = '0';
@@ -48,6 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
     containerObserver.observe(container);
   });
 
+  /* ---------- Animate Skill Articles (Language Cards) ---------- */
   const articles = document.querySelectorAll('article');
   articles.forEach((article, index) => {
     article.style.opacity = '0';
@@ -66,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
     articleObserver.observe(article);
   });
 
-  // Enhanced smooth scrolling with proper offset calculation
+  /* ---------- Smooth Scroll with Navigation Offset ---------- */
   const navLinks = document.querySelectorAll('.nav-links a, .menu-links a');
   navLinks.forEach(link => {
     link.addEventListener('click', function(e) {
@@ -77,7 +91,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const targetSection = document.getElementById(targetId);
         
         if (targetSection) {
-          // Close mobile menu if open
+          // Close mobile menu when navigating
           const menu = document.querySelector(".menu-links");
           const icon = document.querySelector(".hamburger-icon");
           if (menu.classList.contains('open')) {
@@ -85,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
             icon.classList.remove('open');
           }
 
-          // Calculate proper offset
+          // Calculate navigation offset
           const isMobile = window.innerWidth <= 1200;
           const nav = document.querySelector('nav');
           const navHeight = nav ? nav.offsetHeight : 0;
@@ -102,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Enhanced button hover effects (disabled on touch devices)
+  /* ---------- Button and Icon Hover Effects (Desktop Only) ---------- */
   const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   
   if (!isTouchDevice) {
@@ -127,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Enhanced navigation shadow on scroll
+  /* ---------- Add Navbar Shadow on Scroll ---------- */
   let lastScroll = 0;
   const nav = document.querySelector('nav');
 
@@ -143,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function() {
     lastScroll = currentScroll;
   });
 
-  // Prevent body scroll when mobile menu is open
+  /* ---------- Lock/Unlock Body Scroll When Mobile Menu Opens ---------- */
   const hamburgerIcon = document.querySelector('.hamburger-icon');
   if (hamburgerIcon) {
     hamburgerIcon.addEventListener('click', function() {
@@ -158,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Optimize animations on mobile
+  /* ---------- Disable Animations for Reduced Motion Preference ---------- */
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches) {
     document.querySelectorAll('*').forEach(el => {
@@ -167,14 +181,14 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Handle orientation change
+  /* ---------- Fix Layout Shift on Orientation Change ---------- */
   window.addEventListener('orientationchange', function() {
     setTimeout(function() {
       window.scrollTo(0, window.pageYOffset);
     }, 100);
   });
 
-  // Improve touch responsiveness
+  /* ---------- Improve Touch Responsiveness for Clickables ---------- */
   if (isTouchDevice) {
     const clickableElements = document.querySelectorAll('.btn, .icon, a');
     clickableElements.forEach(el => {

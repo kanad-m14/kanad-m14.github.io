@@ -1,20 +1,37 @@
+/* ============================================
+   GOOGLE FONTS IMPORT
+   ============================================ */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
+/* ============================================
+   GLOBAL RESET
+   ============================================ */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* ============================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   Centralized color scheme and design tokens
+   ============================================ */
 :root {
+  /* Primary color palette - Golden/Bronze theme */
   --primary-color: #CC8B3C;
   --secondary-color: #B8860B;
   --accent-color: #DAA520;
+  
+  /* Text colors */
   --text-primary: #1a1a1a;
   --text-secondary: #4a4a4a;
+  
+  /* Background colors */
   --bg-light: #FFF9F0;
   --bg-white: #FFFFFF;
   --bg-cream: #FFFAF0;
+  
+  /* Border and shadow colors */
   --border-color: #E8D5B7;
   --shadow-sm: 0 2px 4px 0 rgba(204, 139, 60, 0.1);
   --shadow-md: 0 4px 8px -1px rgba(204, 139, 60, 0.15);
@@ -22,15 +39,21 @@
   --shadow-xl: 0 20px 30px -5px rgba(204, 139, 60, 0.25);
 }
 
+/* ============================================
+   BODY STYLES
+   Base styling with gradient background
+   ============================================ */
 body {
   font-family: "Poppins", sans-serif;
+  /* Three-color gradient background */
   background: linear-gradient(135deg, #FFF9F0 0%, #FFFAF0 50%, #FFF5E6 100%);
-  background-attachment: fixed;
+  background-attachment: fixed; /* Keeps background fixed during scroll */
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: hidden; /* Prevents horizontal scrolling */
   position: relative;
 }
 
+/* Decorative overlay with radial gradients for depth */
 body::before {
   content: '';
   position: fixed;
@@ -38,14 +61,19 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
+  /* Multiple radial gradients for atmospheric effect */
   background-image:
     radial-gradient(circle at 20% 30%, rgba(218, 165, 32, 0.08) 0%, transparent 50%),
     radial-gradient(circle at 80% 70%, rgba(204, 139, 60, 0.06) 0%, transparent 50%),
     radial-gradient(circle at 40% 80%, rgba(184, 134, 11, 0.05) 0%, transparent 50%);
-  pointer-events: none;
+  pointer-events: none; /* Allows clicks to pass through */
   z-index: 0;
 }
 
+/* ============================================
+   FLOATING SHAPES ANIMATION
+   Decorative animated background elements
+   ============================================ */
 .floating-shapes {
   position: fixed;
   top: 0;
@@ -53,21 +81,23 @@ body::before {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  pointer-events: none;
+  pointer-events: none; /* Shapes don't interfere with interactions */
   z-index: 0;
 }
 
+/* Base styles for all floating shapes */
 .shape {
   position: absolute;
-  opacity: 0.15;
+  opacity: 0.15; /* Semi-transparent for subtlety */
   animation: float 20s infinite ease-in-out;
 }
 
+/* Individual shape definitions with unique positions and styles */
 .shape-1 {
   width: 80px;
   height: 80px;
   background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Organic blob shape */
   top: 10%;
   left: 10%;
   animation-delay: 0s;
@@ -77,17 +107,17 @@ body::before {
   width: 60px;
   height: 60px;
   background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
-  border-radius: 50%;
+  border-radius: 50%; /* Perfect circle */
   top: 60%;
   right: 15%;
-  animation-delay: -5s;
+  animation-delay: -5s; /* Starts animation 5s in */
 }
 
 .shape-3 {
   width: 100px;
   height: 100px;
   background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
-  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; /* Organic blob shape */
   bottom: 15%;
   left: 20%;
   animation-delay: -10s;
@@ -97,7 +127,7 @@ body::before {
   width: 70px;
   height: 70px;
   background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; /* Organic blob shape */
   top: 40%;
   right: 25%;
   animation-delay: -15s;
@@ -107,12 +137,13 @@ body::before {
   width: 90px;
   height: 90px;
   background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
-  border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+  border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%; /* Organic blob shape */
   top: 75%;
   right: 40%;
   animation-delay: -7s;
 }
 
+/* Floating animation keyframes - creates smooth movement and rotation */
 @keyframes float {
   0%, 100% {
     transform: translate(0, 0) rotate(0deg);
@@ -128,39 +159,49 @@ body::before {
   }
 }
 
+/* ============================================
+   GLOBAL ELEMENT STYLES
+   ============================================ */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth; /* Smooth scrolling for anchor links */
 }
 
 p {
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.7; /* Improved readability */
 }
 
+/* Smooth transitions for interactive elements */
 a,
 .btn {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth easing curve */
 }
 
+/* Common flexbox pattern */
 nav,
 .nav-links {
   display: flex;
 }
 
+/* ============================================
+   NAVIGATION BAR
+   Sticky header with backdrop blur effect
+   ============================================ */
 nav {
   justify-content: space-around;
   align-items: center;
   height: 17vh;
-  position: sticky;
+  position: sticky; /* Stays at top during scroll */
   top: 0;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95); /* Semi-transparent white */
+  backdrop-filter: blur(10px); /* Blur effect for content behind */
+  z-index: 1000; /* Stays on top of all content */
   box-shadow: var(--shadow-sm);
-  animation: slideDown 0.5s ease-out;
+  animation: slideDown 0.5s ease-out; /* Entry animation */
   border-bottom: 2px solid var(--border-color);
 }
 
+/* Nav entry animation - slides down from top */
 @keyframes slideDown {
   from {
     transform: translateY(-100%);
@@ -172,12 +213,14 @@ nav {
   }
 }
 
+/* Navigation links container */
 .nav-links {
   gap: 2rem;
   list-style: none;
   font-size: 1.5rem;
 }
 
+/* Link base styles */
 a {
   color: var(--text-primary);
   text-decoration: none;
@@ -185,6 +228,7 @@ a {
   font-weight: 500;
 }
 
+/* Animated underline effect on hover */
 a::after {
   content: '';
   position: absolute;
@@ -197,25 +241,36 @@ a::after {
   border-radius: 2px;
 }
 
+/* Expand underline on hover */
 a:hover::after {
   width: 100%;
 }
 
+/* Change text color on hover */
 a:hover {
   color: var(--primary-color);
 }
 
+/* ============================================
+   LOGO STYLES
+   Gradient text effect for branding
+   ============================================ */
 .logo {
   font-size: 2rem;
   font-weight: 800;
+  /* Gradient text effect */
   background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  cursor: default;
-  letter-spacing: -0.5px;
+  cursor: default; /* Not clickable */
+  letter-spacing: -0.5px; /* Tighter letter spacing */
 }
 
+/* ============================================
+   HAMBURGER MENU (Mobile Navigation)
+   Hidden by default, shown on mobile
+   ============================================ */
 #hamburger-nav {
   display: none;
 }
@@ -225,6 +280,7 @@ a:hover {
   display: inline-block;
 }
 
+/* Three-line hamburger icon */
 .hamburger-icon {
   display: flex;
   flex-direction: column;
@@ -234,6 +290,7 @@ a:hover {
   cursor: pointer;
 }
 
+/* Individual hamburger lines */
 .hamburger-icon span {
   width: 100%;
   height: 3px;
@@ -242,6 +299,7 @@ a:hover {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Mobile menu dropdown container */
 .menu-links {
   position: absolute;
   top: 100%;
@@ -249,7 +307,7 @@ a:hover {
   background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(10px);
   width: fit-content;
-  max-height: 0;
+  max-height: 0; /* Hidden by default */
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 12px;
@@ -258,6 +316,7 @@ a:hover {
   border: 2px solid var(--border-color);
 }
 
+/* Mobile menu link styles */
 .menu-links a {
   display: block;
   padding: 15px 30px;
@@ -277,16 +336,18 @@ a:hover {
   list-style: none;
 }
 
+/* Expanded menu state */
 .menu-links.open {
   max-height: 400px;
 }
 
+/* Hamburger to X animation when open */
 .hamburger-icon.open span:first-child {
   transform: rotate(45deg) translate(8px, 8px);
 }
 
 .hamburger-icon.open span:nth-child(2) {
-  opacity: 0;
+  opacity: 0; /* Middle line fades out */
   transform: translateX(20px);
 }
 
@@ -294,17 +355,22 @@ a:hover {
   transform: rotate(-45deg) translate(8px, -8px);
 }
 
+/* ============================================
+   SECTION STYLES
+   Main content sections with animations
+   ============================================ */
 section {
   padding-top: 4vh;
   min-height: 96vh;
-  margin: 0 10rem;
+  margin: 0 10rem; /* Horizontal padding */
   box-sizing: border-box;
-  opacity: 0;
-  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0; /* Start invisible */
+  animation: fadeInUp 0.8s ease-out forwards; /* Entry animation */
   position: relative;
   z-index: 1;
 }
 
+/* Fade in and slide up animation */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -320,6 +386,10 @@ section {
   display: flex;
 }
 
+/* ============================================
+   PROFILE SECTION
+   Hero section with centered content
+   ============================================ */
 #profile {
   display: flex;
   justify-content: center;
@@ -338,16 +408,18 @@ section {
   font-weight: 600;
 }
 
+/* Subtitle text styling */
 .section__text__p1 {
   text-align: center;
   font-size: 1.2rem;
   color: var(--text-secondary);
   margin-bottom: 0.5rem;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 2px; /* Increased letter spacing for emphasis */
   font-weight: 600;
 }
 
+/* Simple fade-in animation utility */
 .fade-in {
   animation: fadeIn 1s ease-out;
 }
@@ -361,6 +433,7 @@ section {
   }
 }
 
+/* Slide-in from left animation utility */
 .slide-in {
   animation: slideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -376,6 +449,7 @@ section {
   }
 }
 
+/* Secondary subtitle text */
 .section__text__p2 {
   font-size: 1.75rem;
   margin-bottom: 1rem;
@@ -383,20 +457,25 @@ section {
   font-weight: 500;
 }
 
+/* Main title with gradient text effect */
 .title {
   font-size: 3.5rem;
   text-align: center;
   font-weight: 800;
+  /* Three-color gradient text */
   background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin: 0.5rem 0;
-  letter-spacing: -1px;
+  letter-spacing: -1px; /* Tighter for bold text */
   position: relative;
   display: inline-block;
 }
 
+/* ============================================
+   SOCIAL MEDIA ICONS
+   ============================================ */
 #socials-container {
   display: flex;
   justify-content: center;
@@ -410,11 +489,16 @@ section {
   transition: all 0.3s ease;
 }
 
+/* Playful hover effect - lift, scale, and rotate */
 .icon:hover {
   transform: translateY(-5px) scale(1.1) rotate(-5deg);
-  filter: brightness(1.2);
+  filter: brightness(1.2); /* Slightly brighten */
 }
 
+/* ============================================
+   BUTTON STYLES
+   Gradient buttons with ripple effect
+   ============================================ */
 .btn-container {
   display: flex;
   justify-content: center;
@@ -425,18 +509,19 @@ section {
 .btn {
   font-weight: 600;
   padding: 1rem 2rem;
-  border-radius: 50px;
+  border-radius: 50px; /* Fully rounded */
   border: none;
   font-size: 1rem;
   cursor: pointer;
   position: relative;
-  overflow: hidden;
+  overflow: hidden; /* Contains ripple effect */
   z-index: 1;
   font-family: "Poppins", sans-serif;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
+/* Ripple effect on click/hover */
 .btn::before {
   content: '';
   position: absolute;
@@ -451,15 +536,18 @@ section {
   z-index: -1;
 }
 
+/* Expand ripple on hover */
 .btn:hover::before {
   width: 300px;
   height: 300px;
 }
 
+/* Slight scale down on click */
 .btn:active {
   transform: scale(0.95);
 }
 
+/* Primary button - gradient background */
 .btn-color-1 {
   background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   color: white;
@@ -467,10 +555,11 @@ section {
 }
 
 .btn-color-1:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px); /* Lift effect */
+  box-shadow: var(--shadow-lg); /* Stronger shadow */
 }
 
+/* Secondary button - outlined style */
 .btn-color-2 {
   background: var(--bg-white);
   color: var(--primary-color);
@@ -479,12 +568,15 @@ section {
 }
 
 .btn-color-2:hover {
-  background: var(--primary-color);
+  background: var(--primary-color); /* Fill on hover */
   color: white;
-  transform: translateY(-3px) rotate(2deg);
+  transform: translateY(-3px) rotate(2deg); /* Lift and slight rotate */
   box-shadow: var(--shadow-lg);
 }
 
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
 #about {
   position: relative;
 }
@@ -505,18 +597,24 @@ section {
   display: flex;
 }
 
+/* Navigation arrow with golden filter */
 .arrow {
   position: absolute;
   right: -5rem;
   bottom: 2.5rem;
   transition: all 0.3s ease;
+  /* CSS filter to convert black arrow to golden color */
   filter: brightness(0) saturate(100%) invert(58%) sepia(38%) saturate(835%) hue-rotate(359deg) brightness(92%) contrast(84%);
 }
 
 .arrow:hover {
-  transform: translateY(5px) scale(1.1);
+  transform: translateY(5px) scale(1.1); /* Drop and scale */
 }
 
+/* ============================================
+   DETAILS CONTAINER
+   Card component with hover effects
+   ============================================ */
 .details-container {
   padding: 2rem;
   flex: 1;
@@ -526,9 +624,10 @@ section {
   text-align: center;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  overflow: hidden;
+  overflow: hidden; /* Contains shimmer effect */
 }
 
+/* Shimmer/shine effect on hover */
 .details-container::before {
   content: '';
   position: absolute;
@@ -540,10 +639,12 @@ section {
   transition: left 0.5s ease;
 }
 
+/* Animate shimmer across card on hover */
 .details-container:hover::before {
   left: 100%;
 }
 
+/* Card lift and rotate effect */
 .details-container:hover {
   transform: translateY(-10px) rotate(-2deg);
   box-shadow: var(--shadow-xl);
@@ -555,6 +656,10 @@ section {
   height: 80%;
 }
 
+/* ============================================
+   PROFILE PICTURE
+   Circular image with animated gradient border
+   ============================================ */
 .section__pic-container {
   display: flex;
   height: 400px;
@@ -567,16 +672,16 @@ section {
 .profile-pic {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
+  border-radius: 50%; /* Circular */
+  object-fit: cover; /* Maintain aspect ratio */
   border: 5px solid var(--primary-color);
   box-shadow: var(--shadow-xl);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  z-index: 2;
+  z-index: 2; /* Above gradient border */
 }
 
-/* Animated border effect */
+/* Animated gradient border effect */
 .section__pic-container::before {
   content: '';
   position: absolute;
@@ -585,13 +690,15 @@ section {
   right: -10px;
   bottom: -10px;
   border-radius: 50%;
+  /* Animated multi-color gradient */
   background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color), var(--primary-color));
-  background-size: 300% 300%;
+  background-size: 300% 300%; /* Allows gradient to move */
   animation: gradientRotate 4s ease infinite;
   z-index: 1;
   opacity: 0.6;
 }
 
+/* White layer between gradient and image */
 .section__pic-container::after {
   content: '';
   position: absolute;
@@ -604,6 +711,7 @@ section {
   z-index: 1;
 }
 
+/* Rotating gradient animation */
 @keyframes gradientRotate {
   0% {
     background-position: 0% 50%;
@@ -616,13 +724,16 @@ section {
   }
 }
 
+/* Profile picture hover effect */
 .profile-pic:hover {
   transform: scale(1.05) rotate(5deg);
   border-color: var(--accent-color);
   box-shadow: 0 20px 40px -5px rgba(204, 139, 60, 0.4);
 }
 
-/* Responsive adjustments for profile picture */
+/* ============================================
+   RESPONSIVE ADJUSTMENTS FOR PROFILE PICTURE
+   ============================================ */
 @media screen and (max-width: 1200px) {
   .section__pic-container {
     width: 300px;
@@ -638,6 +749,10 @@ section {
   }
 }
 
+/* ============================================
+   EXPERIENCE SECTION
+   Skills and expertise display
+   ============================================ */
 #experience {
   position: relative;
 }
@@ -655,15 +770,17 @@ section {
   flex-direction: column;
 }
 
+/* Skills grid container */
 .article-container {
   display: flex;
   text-align: initial;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* Wraps to multiple rows */
   flex-direction: row;
   gap: 2.5rem;
   justify-content: space-around;
 }
 
+/* Individual skill item */
 article {
   display: flex;
   width: 10rem;
@@ -675,14 +792,16 @@ article {
   background: transparent;
 }
 
+/* Slide and scale effect on hover */
 article:hover {
   background: var(--bg-light);
   transform: translateX(10px) scale(1.05);
   box-shadow: var(--shadow-sm);
 }
 
+/* Skill icon with golden filter */
 article .icon {
-  cursor: default;
+  cursor: default; /* Not clickable */
   margin-top: 5px;
   filter: brightness(0) saturate(100%) invert(58%) sepia(38%) saturate(835%) hue-rotate(359deg) brightness(92%) contrast(84%);
 }
@@ -697,6 +816,10 @@ article p {
   font-size: 0.9rem;
 }
 
+/* ============================================
+   PROJECTS SECTION
+   Portfolio project cards
+   ============================================ */
 #projects {
   position: relative;
 }
@@ -714,6 +837,7 @@ article p {
   transition: all 0.3s ease;
 }
 
+/* Image zoom and rotate on card hover */
 .color-container:hover .project-img {
   transform: scale(1.05) rotate(2deg);
 }
@@ -729,6 +853,10 @@ article p {
   border-color: var(--primary-color);
 }
 
+/* ============================================
+   CONTACT SECTION
+   Contact information and links
+   ============================================ */
 #contact {
   display: flex;
   justify-content: center;
@@ -736,6 +864,7 @@ article p {
   min-height: 70vh;
 }
 
+/* Contact information card */
 .contact-info-upper-container {
   display: flex;
   justify-content: center;
@@ -748,12 +877,14 @@ article p {
   transition: all 0.3s ease;
 }
 
+/* Card lift and rotate on hover */
 .contact-info-upper-container:hover {
   transform: translateY(-5px) rotate(1deg);
   box-shadow: var(--shadow-xl);
   border-color: var(--primary-color);
 }
 
+/* Individual contact info items */
 .contact-info-container {
   display: flex;
   align-items: center;
@@ -781,6 +912,7 @@ article p {
   color: var(--primary-color);
 }
 
+/* Contact icons with golden filter */
 .contact-icon {
   cursor: default;
   filter: brightness(0) saturate(100%) invert(58%) sepia(38%) saturate(835%) hue-rotate(359deg) brightness(92%) contrast(84%);
@@ -790,6 +922,10 @@ article p {
   height: 2.5rem;
 }
 
+/* ============================================
+   FOOTER
+   Site footer with navigation links
+   ============================================ */
 footer {
   min-height: 26vh;
   margin: 0 1rem;
@@ -816,6 +952,10 @@ footer .nav-links {
   gap: 2rem;
 }
 
+/* ============================================
+   TEXT CONTAINER
+   General text content card component
+   ============================================ */
 .text-container {
   background: var(--bg-white);
   padding: 2rem;
@@ -825,6 +965,7 @@ footer .nav-links {
   transition: all 0.3s ease;
 }
 
+/* Card lift effect on hover */
 .text-container:hover {
   box-shadow: var(--shadow-md);
   transform: translateY(-3px);
